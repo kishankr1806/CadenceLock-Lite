@@ -3,20 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CadenceLock — Keystroke Rhythm Authenticator</title>
+  <title>CADENCE LOCK — Keystroke Rhythm Authenticator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
-      <div class="brand">
-        <span class="mark" aria-hidden="true">▣</span>
-        <div>
-          <h1>CadenceLock <span class="badge">LITE</span></h1>
-          <p class="muted">Keystroke rhythm authenticator</p>
-        </div>
+      <div class="title-block">
+        <p class="eyebrow">KEYSTROKE RHYTHM AUTHENTICATOR</p>
+        <h1 class="poster-title">
+          <span class="title-navy">CADENCE</span><span class="title-red">LOCK</span>
+        </h1>
+        <p class="tagline">NOT JUST WHAT YOU TYPE. <span class="tagline-red">HOW YOU TYPE IT.</span></p>
       </div>
-      <div id="profile-status" class="pill" role="status" aria-live="polite">Not enrolled</div>
+
+      <div class="header-right">
+        <div class="accent-bars" aria-hidden="true">
+          <span class="bar b1"></span>
+          <span class="bar b2"></span>
+          <span class="bar b3"></span>
+          <span class="bar b4"></span>
+          <span class="bar b5"></span>
+        </div>
+        <div id="profile-status" class="status-tag" role="status" aria-live="polite">Not enrolled</div>
+      </div>
     </header>
 
     <main class="workspace">
@@ -31,7 +44,7 @@
 
       <div class="grid">
         <div class="main-col">
-          <section id="panel-enroll" class="card" role="tabpanel" aria-labelledby="tab-enroll">
+          <section id="panel-enroll" class="panel" role="tabpanel" aria-labelledby="tab-enroll">
             <div class="card-head">
               <div>
                 <h2>Enroll Passphrase</h2>
@@ -62,7 +75,7 @@
             </form>
           </section>
 
-          <section id="panel-verify" class="card" role="tabpanel" aria-labelledby="tab-verify" hidden>
+          <section id="panel-verify" class="panel" role="tabpanel" aria-labelledby="tab-verify" hidden>
             <div class="card-head">
               <div>
                 <h2>Unlock with Rhythm</h2>
@@ -117,7 +130,7 @@
             </output>
           </section>
 
-          <section class="card" aria-labelledby="cadence-title">
+          <section class="panel" aria-labelledby="cadence-title">
             <div class="card-head">
               <div>
                 <h2 id="cadence-title">Live Cadence Bars</h2>
@@ -137,7 +150,7 @@
         </div>
 
         <aside class="side-col">
-          <section class="card" aria-labelledby="history-title">
+          <section class="panel" aria-labelledby="history-title">
             <div class="card-head">
               <h2 id="history-title">Attempt History</h2>
               <button type="button" id="clear-history-btn" class="ghost-btn">Clear</button>
