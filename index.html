@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-state="idle">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CadenceLock — Keystroke Rhythm Authenticator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">▣</span>
+        <div>
+          <h1>CadenceLock <span class="badge">LITE</span></h1>
+          <p class="muted">Keystroke rhythm authenticator</p>
+        </div>
+      </div>
+      <div id="profile-status" class="pill" role="status" aria-live="polite">Not enrolled</div>
+    </header>
+
+    <main class="workspace">
+      <nav class="tabs" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" id="tab-enroll" class="tab active" aria-selected="true" aria-controls="panel-enroll">
+          01 · Enroll
+        </button>
+        <button type="button" role="tab" id="tab-verify" class="tab" aria-selected="false" aria-controls="panel-verify">
+          02 · Unlock
+        </button>
+      </nav>
+
+      <div class="grid">
+        <div class="main-col">
+          <section id="panel-enroll" class="card" role="tabpanel" aria-labelledby="tab-enroll">
+            <div class="card-head">
+              <div>
+                <h2>Enroll Passphrase</h2>
+                <p class="muted">Type your passphrase 3 times in a row at your natural pace.</p>
+              </div>
+              <button type="button" id="reset-btn" class="ghost-btn">Reset</button>
+            </div>
+
+            <div class="steps" id="enroll-steps" aria-label="Enrollment progress">
+              <span class="step active" id="step-1">1 · Sample 1</span>
+              <span class="step" id="step-2">2 · Sample 2</span>
+              <span class="step" id="step-3">3 · Sample 3</span>
+            </div>
+
+            <form id="enroll-form" class="form" autocomplete="off" novalidate>
+              <label for="enroll-input">Passphrase</label>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="enroll-input"
+                  placeholder="script wars 2026"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="primary-btn">Save Sample</button>
+              </div>
+              <output id="enroll-feedback" class="feedback" aria-live="polite"></output>
+            </form>
+          </section>
+
+          <section id="panel-verify" class="card" role="tabpanel" aria-labelledby="tab-verify" hidden>
+            <div class="card-head">
+              <div>
+                <h2>Unlock with Rhythm</h2>
+                <p class="muted">Type your enrolled passphrase to verify timing.</p>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="control">
+                <div class="control-head">
+                  <label for="tolerance-slider">Tolerance</label>
+                  <output id="tolerance-value" for="tolerance-slider">±25% · Min 75%</output>
+                </div>
+                <input type="range" id="tolerance-slider" min="5" max="50" step="1" value="25" />
+              </div>
+
+              <div class="control">
+                <span class="label">Scoring Mode</span>
+                <div class="seg" role="group" aria-label="Scoring mode">
+                  <button type="button" id="mode-strict" class="seg-btn active" aria-pressed="true">Strict ms</button>
+                  <button type="button" id="mode-normalized" class="seg-btn" aria-pressed="false">Normalized</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="verify-form" class="form" autocomplete="off" novalidate>
+              <label for="verify-input">Passphrase</label>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="verify-input"
+                  placeholder="Type your passphrase..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="primary-btn">Unlock</button>
+              </div>
+            </form>
+
+            <output id="verify-result" class="verdict" aria-live="polite" data-verdict="idle">
+              <div class="verdict-row">
+                <div>
+                  <strong id="verdict-title">Locked</strong>
+                  <p id="verdict-detail" class="muted">Type your passphrase and press Enter.</p>
+                </div>
+                <span id="verdict-score" class="score">—</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <div id="score-fill" class="meter-fill"></div>
+                <div id="score-threshold" class="meter-threshold"></div>
+              </div>
+            </output>
+          </section>
+
+          <section class="card" aria-labelledby="cadence-title">
+            <div class="card-head">
+              <div>
+                <h2 id="cadence-title">Live Cadence Bars</h2>
+                <p class="muted">Expected vs. actual inter-key gaps (ms).</p>
+              </div>
+              <div class="legend">
+                <span><i class="dot expected"></i>Expected</span>
+                <span><i class="dot match"></i>Match</span>
+                <span><i class="dot warn"></i>Close</span>
+                <span><i class="dot mismatch"></i>Off</span>
+              </div>
+            </div>
+            <div id="cadence-bars" class="bars">
+              <p class="empty">Start typing to see keystroke intervals.</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-col">
+          <section class="card" aria-labelledby="history-title">
+            <div class="card-head">
+              <h2 id="history-title">Attempt History</h2>
+              <button type="button" id="clear-history-btn" class="ghost-btn">Clear</button>
+            </div>
+            <ol id="history-list" class="history" aria-live="polite">
+              <li class="empty">No attempts yet.</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
